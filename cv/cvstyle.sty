@@ -1,0 +1,116 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvstyle}[2026/11/17 Minimal academic CV]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[scaled=0.96]{helvet}
+\RequirePackage{courier}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage[margin=0.85in,top=0.9in,bottom=0.85in,headheight=15pt,headsep=18pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor}
+\RequirePackage{xurl}
+\RequirePackage{etoolbox}
+\RequirePackage[backend=biber,style=numeric,sorting=none,defernumbers=true,
+  giveninits=true,maxbibnames=99,minbibnames=99,doi=false,isbn=false,url=false]{biblatex}
+\definecolor{cvblue}{HTML}{006AAB}
+\definecolor{cvmuted}{HTML}{555555}
+\RequirePackage[colorlinks=true,urlcolor=cvblue,linkcolor=cvblue,citecolor=cvblue,
+  pdftitle={Marcelo Guzman - Curriculum vitae},pdfauthor={Marcelo Guzman},
+  pdfsubject={Academic curriculum vitae}]{hyperref}
+\urlstyle{same}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\AtBeginDocument{\raggedright}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{cvmuted}{\ttfamily\normalsize\cvname}}
+\fancyhead[R]{\href{mailto:\cvemail}{\ttfamily\small\cvemail}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\Large\bfseries}{}{0pt}{}[\vspace{2pt}{\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{18pt plus 3pt minus 2pt}{9pt}
+\newcommand{\cvsection}[1]{\Needspace{5\baselineskip}\section*{#1}}
+\newcommand{\cvsubsection}[1]{\par\addvspace{8pt}\Needspace{3\baselineskip}\textbf{#1}\par\nobreak}
+
+% One entry is kept together; page breaks remain possible between entries.
+\newcommand{\cvdatedentry}[2]{%
+  \par\addvspace{3pt}\Needspace{3\baselineskip}%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{0.9in}@{\hspace{0.15in}}Y@{}}%
+    #1 & #2
+  \end{tabularx}\par}
+\newcommand{\cvitem}[1]{\par\addvspace{2pt}#1\par}
+\newenvironment{cvtopics}
+  {\par\begingroup\itshape\setlength{\parskip}{0pt}%
+   \renewcommand{\item}{\par\noindent}}
+  {\par\endgroup}
+\newcommand{\cvtopiclabel}[1]{\par\smallskip\underline{#1}}
+\newcommand{\cvtalk}[2]{%
+  \par\addvspace{6pt}\Needspace{3\baselineskip}%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{0.3in}@{}Y@{}}%
+    & #1\newline\textit{``#2''}
+  \end{tabularx}\par}
+\newcommand{\cvservice}[2]{%
+  \par\addvspace{5pt}\Needspace{3\baselineskip}%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{1.25in}@{\hspace{0.1in}}Y@{}}%
+    \textbf{#1} & #2
+  \end{tabularx}\par}
+\newcommand{\cvreference}[3]{%
+  \par\addvspace{5pt}\Needspace{3\baselineskip}%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{1.25in}@{\hspace{0.1in}}Y@{}}%
+    \textbf{#1} & \href{mailto:#2}{#2}\newline\url{#3}
+  \end{tabularx}\par}
+
+% The bibliography controls names, links and numbering in one place.
+\DeclareFieldFormat[article,misc]{title}{\mkbibemph{#1}}
+\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+\renewcommand*{\bibinitperiod}{}
+\renewcommand*{\bibinitdelim}{}
+\renewcommand*{\finalnamedelim}{\addcomma\space}
+\DeclareNameFormat{cvauthor}{%
+  \nameparts{#1}%
+  \usebibmacro{name:delim}{\namepartgiven\namepartfamily}%
+  \usebibmacro{name:hook}{\namepartgiven\namepartfamily}%
+  \ifboolexpr{test {\ifdefstring{\namepartfamily}{Guzman}} or
+    test {\ifdefstring{\namepartfamily}{Guzmán}}}
+    {\mkbibbold{\namepartgiveni\addspace\namepartfamily}}
+    {\namepartgiveni\addspace\namepartfamily}%
+  \ifitemannotation{equal}{\textsuperscript{*}}{}%
+  \usebibmacro{name:andothers}}
+\DeclareBibliographyDriver{article}{%
+  \printnames[cvauthor]{author}%
+  \setunit{\addperiod\space}\printfield{title}%
+  \setunit{\addcomma\space}%
+  \printtext{\href{https://doi.org/\thefield{doi}}{\thefield{journaltitle}}}%
+  \setunit{\addspace}\printtext[parens]{\printfield{year}}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyDriver{misc}{%
+  \printnames[cvauthor]{author}%
+  \setunit{\addperiod\space}\printfield{title}%
+  \setunit{\addperiod\space}%
+  \printtext{\href{https://arxiv.org/abs/\thefield{eprint}}{arXiv:\thefield{eprint}}}%
+  \usebibmacro{finentry}}
+\defbibenvironment{bibliography}
+  {\list{\printtext[labelnumberwidth]{\printfield{labelnumber}}}
+    {\setlength{\labelwidth}{0.3in}%
+     \setlength{\leftmargin}{0.4in}%
+     \setlength{\labelsep}{0.1in}%
+     \setlength{\itemsep}{6pt}%
+     \setlength{\parsep}{0pt}%
+     \setlength{\topsep}{2pt}%
+     \renewcommand*{\makelabel}[1]{##1\hss}}}
+  {\endlist}
+  {\item}

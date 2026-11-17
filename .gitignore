@@ -1,0 +1,6 @@
+.DS_Store
+/cv/build/
+
+# Preserve the supplied originals locally; they are not the maintained sources.
+/cv-2026.pages
+/cv-2026.pdf

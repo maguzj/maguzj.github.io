@@ -1,0 +1,21 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{cvstyle}
+\newcommand{\cvname}{Marcelo Guzm\'an}
+\newcommand{\cvemail}{marcelo.guzman@phys.ens.fr}
+\newcommand{\cvwebsite}{https://maguzj.github.io/}
+\addbibresource{publications.bib}
+
+\begin{document}
+\thispagestyle{firstpage}
+\input{sections/profile}
+\input{sections/experience}
+\input{sections/education-awards}
+\input{sections/teaching}
+\input{sections/publications}
+\input{sections/presentations}
+\input{sections/service}
+\ifcvprivate
+  \input{private/additional}
+  \input{private/referees}
+\fi
+\end{document}

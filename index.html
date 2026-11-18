@@ -53,7 +53,21 @@
     #marcelo-profile-example a:hover { text-decoration: underline; }
     #marcelo-profile-example a:focus-visible { outline: 2px solid var(--profile-link); outline-offset: 5px; }
     #marcelo-profile-example nav a { color: var(--profile-secondary); font-size: 13px; }
-    #marcelo-profile-example .profile-intro { padding: 39px 0 29px; }
+    #marcelo-profile-example .profile-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 148px;
+      align-items: center;
+      gap: 22px 28px;
+      padding: 39px 0 29px;
+    }
+    #marcelo-profile-example .profile-intro-heading { min-width: 0; }
+    #marcelo-profile-example .profile-portrait {
+      display: block;
+      width: 148px;
+      height: auto;
+      border-radius: 4px;
+    }
+    #marcelo-profile-example .profile-bio { grid-column: 1 / -1; }
     #marcelo-profile-example .profile-field {
       color: var(--profile-secondary);
       font-size: 11px;
@@ -73,7 +87,7 @@
     }
     #marcelo-profile-example .profile-affiliation {
       color: var(--profile-secondary);
-      margin: 10px 0 21px;
+      margin: 10px 0 0;
       font-size: 14px;
     }
     #marcelo-profile-example p { margin: 0; }
@@ -111,6 +125,10 @@
       color: var(--profile-secondary);
       font-size: 12px;
     }
+    @media (max-width: 600px) {
+      #marcelo-profile-example .profile-intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      #marcelo-profile-example .profile-portrait { grid-row: 1; width: 116px; }
+    }
     @media (max-width: 480px) {
       #marcelo-profile-example .profile-page { padding: 25px 21px; }
       #marcelo-profile-example .profile-top { gap: 10px; }
@@ -142,10 +160,13 @@
     </header>
 
     <section class="profile-intro" id="profile-about" aria-labelledby="profile-name">
-      <p class="profile-field">Physics, learning &amp; quantitative biology</p>
-      <h1 id="profile-name">Marcelo Guzmán</h1>
-      <p class="profile-affiliation">Junior Research Chair Fellow · <a href="https://qbio.ens.psl.eu/en/people/marcelo-guzman">QBio, ENS–PSL</a></p>
-      <p>I study how physical and biological systems learn and adapt, combining theoretical models with simulations. My research connects physics, machine learning, and quantitative biology, with a focus on how physical constraints shape computation and learning. Previously, I worked at the University of Pennsylvania and completed my PhD at ENS de Lyon on topological metamaterials.</p>
+      <div class="profile-intro-heading">
+        <p class="profile-field">Physics, learning &amp; quantitative biology</p>
+        <h1 id="profile-name">Marcelo Guzmán</h1>
+        <p class="profile-affiliation">Junior Research Chair Fellow · <a href="https://qbio.ens.psl.eu/en/people/marcelo-guzman">QBio, ENS–PSL</a></p>
+      </div>
+      <img class="profile-portrait" src="portrait.jpeg" alt="Portrait of Marcelo Guzmán" width="2050" height="2252" decoding="async">
+      <p class="profile-bio">I study how physical and biological systems learn and adapt, combining theoretical models with simulations. My research connects physics, machine learning, and quantitative biology, with a focus on how physical constraints shape computation and learning. Previously, I worked at the University of Pennsylvania and completed my PhD at ENS de Lyon on topological metamaterials.</p>
     </section>
 
     <section class="profile-section" id="profile-research" aria-labelledby="profile-research-heading">

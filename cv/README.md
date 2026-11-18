@@ -1,4 +1,6 @@
-# Maintaining the CV
+# Original CV backup
+
+This is the archived version. The maintained public/private CV is in [`../cv-v2/`](../cv-v2/README.md). Use `make cv` from the repository root for the maintained version; the instructions below apply only to this original backup.
 
 The LaTeX source is the editable master. The supplied Pages document and PDF are retained unchanged as local originals.
 
@@ -7,7 +9,7 @@ The LaTeX source is the editable master. The supplied Pages document and PDF are
 From the repository root:
 
 ```sh
-make cv
+make cv-legacy
 ```
 
 This runs pdfLaTeX through `latexmk`, runs Biber when needed, and writes the reviewable PDF to `output/pdf/marcelo-guzman-cv.pdf`. It requires a TeX distribution with `latexmk`, `pdflatex`, and `biber`; these were already installed on this Mac. No shell escape or network access is used during the build.
@@ -18,7 +20,7 @@ To build directly from the CV folder:
 latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build cv.tex
 ```
 
-`make cv-clean` removes temporary LaTeX build files, keeping the final PDF.
+`make cv-legacy-clean` removes this backup's temporary LaTeX build files, keeping its final PDF.
 
 The initial six-page build was rendered and visually reviewed page by page. It compiled without LaTeX/Biber warnings, preserved the original CV text apart from the documented bibliography repair, and passed a separate seven-page growth check with an added entry and section.
 
@@ -49,4 +51,4 @@ Use `\cvsection{Heading}` for a new section. Do not insert empty paragraphs, rep
 
 This is a conversion of the supplied CV, not a claim that every career detail or manuscript status has been updated to the build date. All experience, education, funding, teaching, presentation, service, and referee entries were retained. See [the content review](CONTENT-REVIEW.md) for applied citation repairs and items requiring a separate editorial decision.
 
-The homepage is not changed by `make cv`. Once the PDF is approved, a normal link to `output/pdf/marcelo-guzman-cv.pdf` can be added to `index.html`; the file then has a stable URL for future updates. Sources and the final PDF can be committed, while `cv/build/` remains ignored.
+The homepage is not changed by `make cv-legacy`. The original PDF remains at `output/pdf/marcelo-guzman-cv.pdf` as a backup; use the maintained public version for future website links. Sources and the backup PDF remain tracked, while `cv/build/` is ignored.

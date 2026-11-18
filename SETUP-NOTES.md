@@ -42,6 +42,6 @@ GitHub Pages publishes from the branch and folder selected in the repository's P
 - Research directions: [QBio interview](https://qbio.ens.psl.eu/en/newsroom/marcelo-guzman-junior-research-chair-fellow-qbio).
 - Professional email: [LPENS directory entry](https://www.lpens.ens.psl.eu/laboratory/directory/?id=1988&lang=en).
 - Publication list: [Google Scholar](https://scholar.google.com/citations?user=ktPeQ3MAAAAJ&hl=en). The site links to the profile rather than duplicating a list that needs manual updates.
-- A CV is not available yet, so the page omits it. Add a link when the current CV is ready.
+- The maintained public/private CV is in `cv-v2/`; `make cv` builds both. See [the current editing guide](cv-v2/README.md). The homepage does not yet link to the public PDF.
 
 Role, research directions, and email were checked on 17 November 2026. No claims of completed results were inferred from the research plans in the interview.

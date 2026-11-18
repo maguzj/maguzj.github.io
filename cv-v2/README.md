@@ -1,17 +1,18 @@
-# CV version 2: public and private outputs
+# Active CV: public and private outputs
 
-This is a separate design and content revision. The original `cv/` source tree, original compiled CV, Pages file, and supplied PDF are preserved unchanged.
+This is the approved, maintained CV for this project. Keep future edits in this directory. Its `cv-v2/` name and PDF paths are retained so existing links and commands keep working. The original `cv/` sources, original compiled CV, Pages file, and supplied PDF are preserved as backups.
 
 ## Build
 
 From the repository root:
 
 ```sh
-make cv-v2-public
-make cv-v2-private
+make cv
 ```
 
-`make cv-v2` builds both.
+`make cv` (or just `make`) builds both. Use `make cv-public` or `make cv-private` to build one version. The older `cv-v2` target names remain compatibility aliases.
+
+Open `public.tex` as the main document for the public version, or select `private.tex` for the private version. Shared included files belong to these entry points; `document.tex` is not compiled on its own.
 
 - Public PDF: `output/pdf/marcelo-guzman-cv-v2-public.pdf`.
 - Private PDF: `cv-v2/private/marcelo-guzman-cv-v2-private.pdf`.
@@ -39,6 +40,6 @@ Add a dated entry with `\cvdatedentry{dates}{content}`, or a talk with `\cvtalk{
 
 The public output omits the full referee list and contact details, tutoring paragraph, citizenship, language list, and full legal-name block. It retains all research positions, degrees, awards, teaching records, papers, presentations, and professional service. The private output restores the omitted material. Both use the neutral description of the Agrégation.
 
-The new private files are Git-ignored; `git add .` must not include them. This does not change the visibility of the preserved original `cv/` sources: that older tracked backup still contains the original full references. No version is pushed or linked from the homepage as part of this revision.
+The private files are Git-ignored; `git add .` must not include them. This does not change the visibility of the preserved original `cv/` sources: that older tracked backup still contains the original full references. Building these outputs does not push or link them from the homepage.
 
-See [CHANGES.md](CHANGES.md) for verified publication updates, sources, and remaining factual questions. Build products live under `build/` and are ignored. The original `make cv` target still builds the original CV.
+See [CHANGES.md](CHANGES.md) for verified publication updates, sources, and remaining factual questions. Build products live under `build/` and are ignored. `make cv-clean` removes them while keeping both final PDFs. The original CV is now built only with `make cv-legacy`.

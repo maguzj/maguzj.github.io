@@ -36,6 +36,10 @@ The private folder contains the extra source files for tutoring, personal detail
 
 Add a dated entry with `\cvdatedentry{dates}{content}`, or a talk with `\cvtalk{year}{event and location}{title}`. The year is no longer repeated at the end of the event description. Entry lengths and page breaks are handled by the template.
 
+Research topics use `\cvtopiclabel{Topics:}` followed by a `cvtopics` environment with one `\item` per topic. Use the same environment with `Topic:` for a single topic. In mentoring and teaching, `\cvcategory{...}` marks a main category and `\cvinstitution{...}` marks an institution beneath it. Keep mentorship before teaching.
+
+See [the editing notes](EDITING-NOTES.md) for the complete introduction before/after comparison and the experience-layout changes.
+
 ## Public/private scope
 
 The public output omits the full referee list and contact details, tutoring paragraph, citizenship, language list, and full legal-name block. It retains all research positions, degrees, awards, teaching records, papers, presentations, and professional service. The private output restores the omitted material. Both use the neutral description of the Agrégation.

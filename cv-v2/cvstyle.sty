@@ -56,9 +56,27 @@
   \end{tabularx}\par}
 \newcommand{\cvitem}[1]{\par\addvspace{2pt}#1\par}
 \newenvironment{cvtopics}
-  {\par\begingroup\setlength{\parskip}{0pt}\renewcommand{\item}{\par\noindent}}
-  {\par\endgroup}
-\newcommand{\cvtopiclabel}[1]{\par\smallskip\textcolor{cvmuted}{#1}}
+  {\begin{list}{\textcolor{cvmuted}{\textbullet}}{%
+     \setlength{\leftmargin}{1.15em}%
+     \setlength{\labelwidth}{0.65em}%
+     \setlength{\labelsep}{0.5em}%
+     \setlength{\topsep}{1pt}%
+     \setlength{\partopsep}{0pt}%
+     \setlength{\parsep}{0pt}%
+     \setlength{\itemsep}{0pt}}%
+   \fontsize{10}{12}\selectfont}
+  {\end{list}}
+\newcommand{\cvtopiclabel}[1]{%
+  \par\smallskip{\footnotesize\bfseries\textcolor{cvmuted}{#1}\par}\nobreak}
+
+% A separate hierarchy for mentoring/teaching leaves talk headings unchanged.
+\newcommand{\cvcategory}[1]{%
+  \par\addvspace{5pt}\Needspace{3\baselineskip}%
+  {\fontsize{11}{13}\selectfont\bfseries\textcolor{cvblue}{#1}\par}\nobreak}
+\newcommand{\cvinstitution}[1]{%
+  \par\addvspace{4pt}\Needspace{3\baselineskip}%
+  \noindent\hspace*{1.13in}% Align with the dated-entry content column.
+  {\fontsize{9}{11}\selectfont\bfseries\textcolor{cvmuted}{#1}\par}\nobreak}
 \newcommand{\cvtalk}[3]{\cvdatedentry{#1}{#2\newline\textit{``#3''}}}
 \newcommand{\cvservice}[2]{%
   \par\addvspace{4pt}\Needspace{3\baselineskip}%

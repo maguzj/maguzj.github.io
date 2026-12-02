@@ -9,6 +9,19 @@
 /cv-v2/build/
 /cv-v2/private/
 
+# Direct editor builds of the active CV produce local auxiliary files too.
+/cv-v2/*.aux
+/cv-v2/*.bbl
+/cv-v2/*.bcf
+/cv-v2/*.blg
+/cv-v2/*.fdb_latexmk
+/cv-v2/*.fls
+/cv-v2/*.log
+/cv-v2/*.out
+/cv-v2/*.pdf
+/cv-v2/*.run.xml
+/cv-v2/*.synctex.gz
+
 # TeXShop/direct builds of the preserved original also produce local auxiliaries.
 /cv/*.aux
 /cv/*.bbl

@@ -2,6 +2,10 @@
 
 Website: <https://maguzj.github.io/>. The homepage is the static `index.html` file.
 
+The current design is maintained directly at the repository root. Edit page content in `index.html`, appearance in `style.css`, and section navigation in `navigation.js`. The published images and animation are in `assets/`. No build step is required.
+
+Original artwork stays in `images/`, research source documents in `scientific references/`, and standalone animation comparisons in `previews/`.
+
 ## Website preview
 
 ```sh
@@ -40,3 +44,5 @@ The supplied Pages document and PDF remain unchanged as local originals and are 
 ## Publish changes
 
 Review the diff and preview the affected files, then commit and push the intended changes from this repository. GitHub Pages publishes the selected branch automatically. The current configuration uses `main` and `/(root)`.
+
+The current page will appear at <https://maguzj.github.io/> after publishing. For website-only changes, stage `index.html`, `style.css`, `navigation.js`, and `assets/`. When publishing the folder migration, also stage deletion of the former `v2/` paths and the updated setup notes.
